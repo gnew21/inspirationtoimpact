@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 3: External Venture Pathway — Setup Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-deep: #0b1120; --bg-primary: #0f1729; --bg-card: #141f33;
+  --bg-card-hover: #1a2740; --bg-elevated: #1e2d47;
+  --accent: #d4a044; --accent-light: #e8b960; --accent-glow: rgba(212,160,68,0.12);
+  --text-primary: #e4e0db; --text-secondary: #9ca3af; --text-muted: #64748b;
+  --border: rgba(255,255,255,0.06); --border-accent: rgba(212,160,68,0.25);
+  --green: #4ade80; --blue: #60a5fa; --amber: #fbbf24; --rose: #fb7185;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --max-width: 960px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg-deep); color: var(--text-primary); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,17,32,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { font-weight: 700; font-size: 14px; letter-spacing: 0.05em; color: var(--text-primary); text-decoration: none; }
+.nav-brand span { color: var(--accent); }
+.nav-phases { display: flex; gap: 4px; list-style: none; }
+.nav-phases a { display: flex; align-items: center; gap: 6px; color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 6px; transition: all 0.2s; }
+.nav-phases a:hover { color: var(--text-secondary); background: rgba(255,255,255,0.04); }
+.nav-phases a.active { color: var(--accent); background: var(--accent-glow); }
+.nav-back { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+.nav-back:hover { color: var(--text-primary); }
+
+.phase-hero { padding: 140px 40px 80px; max-width: var(--max-width); margin: 0 auto; }
+.phase-hero-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.phase-hero h1 { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,3.5rem); line-height: 1.1; margin-bottom: 20px; }
+.phase-hero h1 em { font-style: italic; color: var(--accent); }
+.phase-hero-desc { font-size: 18px; color: var(--text-secondary); max-width: 640px; line-height: 1.8; margin-bottom: 48px; }
+.phase-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.phase-stat { background: var(--bg-card); padding: 24px 20px; text-align: center; }
+.phase-stat .num { font-family: var(--font-display); font-size: 28px; display: block; }
+.phase-stat .label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.progress-nav { position: sticky; top: 64px; z-index: 90; background: rgba(11,17,32,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 40px; }
+.progress-inner { max-width: var(--max-width); margin: 0 auto; display: flex; gap: 0; overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none; }
+.progress-inner::-webkit-scrollbar { display: none; }
+.progress-link { display: flex; align-items: center; gap: 8px; padding: 16px 14px; font-size: 12px; font-weight: 600; color: var(--text-muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; }
+.progress-link:hover { color: var(--text-secondary); }
+.progress-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+.progress-num { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: var(--bg-elevated); color: var(--text-muted); }
+.progress-link.active .progress-num { background: var(--accent); color: var(--bg-deep); }
+
+.content { max-width: var(--max-width); margin: 0 auto; padding: 0 40px 120px; }
+.step { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.step:last-child { border-bottom: none; }
+.step-num { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.step-category { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.step h2 { font-family: var(--font-display); font-size: 28px; line-height: 1.2; margin-bottom: 16px; }
+.step > p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; max-width: 700px; }
+.step strong { color: var(--text-primary); font-weight: 600; }
+
+.substeps { margin-top: 32px; }
+.substep { display: grid; grid-template-columns: 48px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--border); }
+.substep-marker { width: 36px; height: 36px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--accent); }
+.substep h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.substep p { color: var(--text-secondary); font-size: 15px; line-height: 1.75; }
+
+.action-items { margin-top: 32px; }
+.action-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 12px; }
+.action-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.action-item p { color: var(--text-secondary); font-size: 14px; line-height: 1.75; }
+
+.callout { background: var(--bg-card); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 28px 32px; margin: 32px 0; }
+.callout.warning { border-left-color: var(--rose); }
+.callout.legal { border-left-color: var(--rose); background: rgba(251,113,133,0.04); border: 1px solid rgba(251,113,133,0.12); border-left: 3px solid var(--rose); }
+.callout.insight { border-left-color: var(--green); }
+.callout-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; color: var(--accent); }
+.callout.warning .callout-tag, .callout.legal .callout-tag { color: var(--rose); }
+.callout.insight .callout-tag { color: var(--green); }
+.callout p { color: var(--text-secondary); font-size: 15px; line-height: 1.75; }
+.callout strong { color: var(--text-primary); }
+
+/* MARKET TIMELINE */
+.market-timeline { margin: 40px 0; display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; background: var(--border); border-radius: 16px; overflow: hidden; }
+.mt-phase { background: var(--bg-card); padding: 28px 24px; }
+.mt-period { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.mt-name { font-family: var(--font-display); font-size: 18px; color: var(--accent); margin-bottom: 8px; }
+.mt-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+/* TCII DOMAINS */
+.domains-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 40px 0; }
+.domain-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+.domain-card.full { grid-column: 1 / -1; }
+.domain-num { font-family: var(--font-display); font-size: 24px; color: var(--accent); opacity: 0.4; margin-bottom: 10px; }
+.domain-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.domain-card ul { list-style: none; }
+.domain-card li { font-size: 14px; color: var(--text-secondary); padding: 4px 0; padding-left: 16px; position: relative; line-height: 1.6; }
+.domain-card li::before { content: ''; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.4; }
+
+/* EQUITY EXAMPLE */
+.equity-example { background: var(--bg-card); border: 1px solid var(--border-accent); border-radius: 12px; padding: 28px; margin: 32px 0; }
+.equity-example h4 { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+.equity-example p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+.next-phase { margin-top: 80px; padding: 48px; text-align: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; }
+.next-phase p { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+.next-phase a { font-family: var(--font-display); font-size: 24px; color: var(--accent); text-decoration: none; }
+.next-phase a:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .phase-hero, .content { padding-left: 24px; padding-right: 24px; }
+  .nav-inner { padding: 0 24px; } .nav-phases { display: none; }
+  .phase-stats { grid-template-columns: repeat(2,1fr); }
+  .market-timeline { grid-template-columns: 1fr; }
+  .domains-grid { grid-template-columns: 1fr; }
+  .substep { grid-template-columns: 1fr; }
+  .progress-nav { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <a href="index.html" class="nav-back">← Overview</a>
+  <ul class="nav-phases">
+    <li><a href="phase-1.html">Phase 1</a></li>
+    <li><a href="phase-2.html">Phase 2</a></li>
+    <li><a href="phase-3.html" class="active">Phase 3</a></li>
+    <li><a href="phase-4.html">Phase 4</a></li>
+  </ul>
+  <a href="index.html" class="nav-brand">TYIF <span>×</span> TCII</a>
+</div></nav>
+
+<header class="phase-hero">
+  <p class="phase-hero-tag">Phase 03 — Setup Guide</p>
+  <h1>External <em>Venture Pathway</em></h1>
+  <p class="phase-hero-desc">The most deliberate step in the model. A structured, ethical process for the very few projects ready to become independent companies — entirely outside TYIF, through TCII.</p>
+  <div class="phase-stats">
+    <div class="phase-stat"><span class="num">Outside TYIF</span><span class="label">All activity via TCII</span></div>
+    <div class="phase-stat"><span class="num">Very few</span><span class="label">Only after Phase 2 complete</span></div>
+    <div class="phase-stat"><span class="num">Opt-in only</span><span class="label">Founders choose this</span></div>
+    <div class="phase-stat"><span class="num">5 domains</span><span class="label">TCII support areas</span></div>
+  </div>
+</header>
+
+<div class="progress-nav"><div class="progress-inner">
+  <a href="#step-1" class="progress-link active"><span class="progress-num">1</span> TCII Legal</a>
+  <a href="#step-2" class="progress-link"><span class="progress-num">2</span> Transition</a>
+  <a href="#step-3" class="progress-link"><span class="progress-num">3</span> Assessment</a>
+  <a href="#step-4" class="progress-link"><span class="progress-num">4</span> Formation</a>
+  <a href="#step-5" class="progress-link"><span class="progress-num">5</span> Equity</a>
+  <a href="#step-6" class="progress-link"><span class="progress-num">6</span> Support</a>
+  <a href="#step-7" class="progress-link"><span class="progress-num">7</span> Market</a>
+  <a href="#step-8" class="progress-link"><span class="progress-num">8</span> Capital</a>
+</div></div>
+
+<main class="content">
+
+<!-- STEP 1 -->
+<div class="step" id="step-1">
+  <p class="step-num">Step 1</p><p class="step-category">Legal Foundation</p>
+  <h2>Establish TCII as an Independent Legal Entity</h2>
+  <p>Before any Phase 3 activity can occur, <strong>TCII must exist as a properly constituted, independent company</strong>. This is not optional. TYIF's charitable status, safeguarding obligations, and governance integrity depend on this separation being real, not nominal.</p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Incorporate TCII</h3><p>Engage a commercial lawyer to incorporate TCII as a separate company (the appropriate structure — whether public or proprietary — should be determined by legal advice based on TCII's specific operating model and objectives). TCII should have its own: company registration, ABN, bank account, directors, constitution, and governance documents. Distinct from TYIF in every material way.</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Define TCII's directors and governance</h3><p>TCII requires its own board, independent from TYIF's governance. TYIF may have one representative in an advisory capacity, but TYIF board members cannot hold operational control. TCII's board is responsible for all venture-related decisions.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Draft the TYIF–TCII framework agreement</h3><p>A formal agreement documenting: the relationship, the referral pathway from Phase 2, TCII's reinvestment obligations to TYIF, confidentiality, intellectual property, and what happens if either organisation ceases to operate. Reviewed by independent legal counsel for both parties.</p></div></div>
+    <div class="substep"><div class="substep-marker">D</div><div><h3>Consider social purpose registration</h3><p>Depending on TCII's structure and mission framing, it may be appropriate to register as a social enterprise or obtain DGR status. Get legal advice on whether this strengthens or complicates TCII's position. The key constraint: TCII must be able to hold equity in for-profit companies without compromising TYIF.</p></div></div>
+  </div>
+
+  <div class="callout legal">
+    <p class="callout-tag">Non-Negotiable</p>
+    <p>Phase 3 cannot begin until TCII is legally constituted and the TYIF–TCII framework agreement is signed. Any informal venture development before this point creates legal, reputational, and governance risk for TYIF.</p>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step-2">
+  <p class="step-num">Step 2</p><p class="step-category">Transition</p>
+  <h2>Design the Participant-to-Founder Transition</h2>
+  <p>This transition involves a <strong>fundamental change in relationship, accountability, and identity</strong>. It must be opt-in, documented, and handled with genuine care.</p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Confirm all pre-conditions</h3><p>A checklist signed off by both TYIF's Review Group and TCII: Phase 2 formally closed and documented, the project cannot continue within TYIF, the individual is no longer an active TYIF participant, and all participants are adults (or have appropriate guardian consent).</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Hold a formal transition conversation</h3><p>A dedicated conversation with each individual (not a group presentation) explaining: what Phase 3 is, what TCII does, what it means to become a founder, what rights and obligations come with equity, and what to seek independent legal advice on. Informational, not promotional. Documented.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Provide access to independent legal guidance</h3><p>Facilitate (not direct) access to an independent lawyer. Identify 2–3 suitable law firms in advance. Cover the cost of a 1-hour consultation for each prospective founder — a small investment that significantly reduces risk.</p></div></div>
+    <div class="substep"><div class="substep-marker">D</div><div><h3>Obtain written, informed consent</h3><p>Each individual signs a transition consent form confirming: they understand the change from participant to founder, they have had the opportunity for independent legal advice, they opt in voluntarily, and they understand TCII's role and equity model.</p></div></div>
+  </div>
+
+  <div class="callout insight">
+    <p class="callout-tag">Common Scenario</p>
+    <p>Consider what happens if only <strong>some members</strong> of a Phase 2 team want to become founders and others don't. This is common. The transition process should handle partial team transitions cleanly — documenting who opts in, adjusting the venture plan accordingly, and ensuring no pressure is placed on those who choose not to proceed.</p>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step-3">
+  <p class="step-num">Step 3</p><p class="step-category">TCII Assessment</p>
+  <h2>TCII's Independent Project Assessment</h2>
+  <p>TYIF's Phase 2 recommendation does not guarantee Phase 3 entry. <strong>TCII conducts its own independent assessment</strong> to maintain its integrity and ensure it only supports ventures with genuine potential.</p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Review the Phase 2 Evidence Report</h3><p>TCII independently reviews the Pilot Brief and Evidence Report. Looking for: clarity of the problem, evidence of demand, founder capability and commitment, and a credible hypothesis for becoming a sustainable venture.</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Conduct a founder assessment interview</h3><p>Not a pitch — a genuine capability assessment. Key questions: Why do you want to build this? What was the most important Phase 2 learning? What's the hardest problem ahead? What do you need? Honest answers matter more than polished ones.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Make a clear decision within 4 weeks</h3><p>Written assessment communicated to founders and TYIF. If TCII declines: the project closes at Phase 2. The team may return to Phase 1 or explore other paths independently. TCII declining is a valid, respected outcome.</p></div></div>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step-4">
+  <p class="step-num">Step 4</p><p class="step-category">Formation</p>
+  <h2>Guide Company Formation</h2>
+  <p>TCII leads the formation process. Founders with no commercial background should not be navigating corporate structure alone. <strong>Formation must be done properly from the start.</strong></p>
+
+  <div class="action-items">
+    <div class="action-item"><h3>Choose the right structure</h3><p>Pty Ltd is the default for most ventures. TCII advises on structure based on the venture's model, expected funding path, and whether social enterprise or B Corp registration is appropriate.</p></div>
+    <div class="action-item"><h3>File incorporation documents</h3><p>TCII's legal advisors handle: ACN registration, ABN/TFN, company constitution, registered office, and initial ASIC filings. Typically 1–2 weeks. Cost covered by TCII.</p></div>
+    <div class="action-item"><h3>Draft the Shareholders Agreement</h3><p>Legally reviewed, non-negotiable. Governs: share classes, founder vesting schedule, IP assignment, decision-making rights, dividend policy, exit provisions, and TCII's equity position. Independent legal review for founders before signing.</p></div>
+    <div class="action-item"><h3>Set up operational foundations</h3><p>Company bank account, bookkeeping setup, registered address, insurance review, and compliance calendar for annual ASIC obligations. Essential from day one.</p></div>
+    <div class="action-item"><h3>Assign IP clearly</h3><p>Any intellectual property from Phases 1 and 2 carried forward must be assigned via a documented IP deed. TYIF retains no IP claims — explicit and in writing. The new company owns its IP from formation.</p></div>
+    <div class="action-item"><h3>Establish a basic board</h3><p>Initial board: founder(s) and one TCII representative (non-controlling). Quarterly meeting cadence from the start. Board minutes kept from day one.</p></div>
+  </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="step-5">
+  <p class="step-num">Step 5</p><p class="step-category">Equity</p>
+  <h2>Structure Equity Fairly and Transparently</h2>
+  <p>Equity design is the most consequential decision in Phase 3. <strong>The default is always founder-majority, TCII-minority.</strong></p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Define TCII's equity stake</h3><p>TCII holds a <strong>minority, non-controlling stake</strong> — typically 5–20% depending on the nature and depth of support. This stake is earned through tangible value: venture studio services, formation costs, risk absorption, and capability contribution. Never taken simply for access or referral.</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Build a founder vesting schedule</h3><p>Founder shares vest over 3–4 years with a 12-month cliff. This protects the venture if a co-founder leaves early and signals that equity is tied to sustained contribution — not just the idea.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Consider alternatives where equity isn't appropriate</h3><p>For social enterprises, community-led models, or non-scalable impact businesses — a revenue share or royalty structure may be more appropriate. TCII advises on the most suitable structure for each specific venture.</p></div></div>
+    <div class="substep"><div class="substep-marker">D</div><div><h3>Document how TYIF ultimately benefits</h3><p>TYIF does not hold direct equity. It benefits through TCII's equity position via a pre-agreed reinvestment mandate: a defined proportion of TCII's realised proceeds flows back to TYIF as grants or program funding.</p></div></div>
+  </div>
+
+  <div class="equity-example">
+    <h4>Worked Example</h4>
+    <p>A venture receiving full formation support, 6 months of business model advisory, and capital readiness support might see TCII hold <strong>15%</strong>. A venture only needing formation support and light advisory might see <strong>7%</strong>. The stake reflects the actual value delivered, not a fixed formula — each case is assessed individually and documented in the Shareholders Agreement.</p>
+  </div>
+</div>
+
+<!-- STEP 6 -->
+<div class="step" id="step-6">
+  <p class="step-num">Step 6</p><p class="step-category">Support</p>
+  <h2>Activate TCII's Five Support Domains</h2>
+  <p>Once formed, TCII deploys structured support across five practical domains — actively working alongside founders to reduce execution risk.</p>
+
+  <div class="domains-grid">
+    <div class="domain-card"><div class="domain-num">01</div><h3>Company Formation &amp; Structure</h3><ul><li>Constitution and governance established</li><li>Board composition and cadence set</li><li>Ongoing governance advice as company grows</li></ul></div>
+    <div class="domain-card"><div class="domain-num">02</div><h3>Equity &amp; Value Design</h3><ul><li>Cap table maintained and understood by all</li><li>Future dilution modelled and planned</li><li>Dividend policy and exit scenarios documented</li></ul></div>
+    <div class="domain-card"><div class="domain-num">03</div><h3>Business Model &amp; Market Readiness</h3><ul><li>Customer discovery and validation</li><li>Pricing and unit economics testing</li><li>Go-to-market plan with traction milestones</li></ul></div>
+    <div class="domain-card"><div class="domain-num">04</div><h3>Operational &amp; Legal Readiness</h3><ul><li>Risk register and compliance calendar</li><li>IP protection and privacy policy</li><li>Financial controls and monthly reporting</li></ul></div>
+    <div class="domain-card full"><div class="domain-num">05</div><h3>Capital Readiness — only if and when needed</h3><ul><li>First question: does this venture need external capital at all?</li><li>Prepare investor materials only when the business model is validated</li><li>Introductions to relevant investors at the appropriate time</li><li>Avoiding premature fundraising that dilutes founders before value is established</li></ul></div>
+  </div>
+</div>
+
+<!-- STEP 7 -->
+<div class="step" id="step-7">
+  <p class="step-num">Step 7</p><p class="step-category">Market</p>
+  <h2>Prepare for Market Entry</h2>
+  <p>Phase 3 ends when the venture is genuinely operating in the market — not when it has a website or a pitch deck. Market entry means real customers, real feedback, and real commercial activity. Timelines vary significantly by venture type.</p>
+
+  <div class="market-timeline">
+    <div class="mt-phase"><p class="mt-period">Month 1–2</p><p class="mt-name">Formation Complete</p><p class="mt-desc">Legal structure in place, founders aligned, board operating, IP assigned, bank account active.</p></div>
+    <div class="mt-phase"><p class="mt-period">Month 2–4</p><p class="mt-name">Customer Discovery</p><p class="mt-desc">Identify first 10 target customers. Have real conversations. Validate pricing. Define simplest viable product.</p></div>
+    <div class="mt-phase"><p class="mt-period">Month 4–6</p><p class="mt-name">First Revenue</p><p class="mt-desc">Land first paying customer or signed partnership. Revenue — even small — changes everything.</p></div>
+    <div class="mt-phase"><p class="mt-period">Month 6+</p><p class="mt-name">Operating</p><p class="mt-desc">The venture is running. TCII transitions to advisory. Phase 4 begins.</p></div>
+  </div>
+
+  <div class="callout">
+    <p class="callout-tag">Note on Timelines</p>
+    <p>These milestones are indicative. A B2B SaaS product has a very different trajectory to a community-based social enterprise. TCII adjusts expectations and support based on the specific venture model — not a one-size-fits-all timeline.</p>
+  </div>
+</div>
+
+<!-- STEP 8 -->
+<div class="step" id="step-8">
+  <p class="step-num">Step 8</p><p class="step-category">Capital</p>
+  <h2>Approach Capital Strategy with Discipline</h2>
+  <p>Capital is a tool, not a measure of success. <strong>TCII's first job is to determine whether a venture needs external capital at all</strong> — and to delay that conversation until the model is validated.</p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Can the venture reach sustainability without external investment?</h3><p>Service businesses, consulting models, SaaS tools, and many community-focused enterprises can reach profitability on early revenue. If a venture can reach sustainability within 12–18 months on earned revenue, this is the preferred path — it preserves equity and avoids misaligned investor pressure.</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>If capital is needed, define the minimum — not the maximum</h3><p>Define the minimum capital needed to reach the next meaningful milestone, raise only that amount, and prove the model before raising more. Less dilution, better investor relationships.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Identify appropriate investor types</h3><p>Impact-aligned angels, social enterprise funds, and mission-driven VCs may be a better fit than traditional growth investors — especially for ventures from a youth impact ecosystem. TCII maintains a network and makes introductions only when the venture is ready.</p></div></div>
+  </div>
+
+  <div class="callout">
+    <p class="callout-tag">TCII's Discipline</p>
+    <p>TCII will not facilitate investor introductions before a venture has demonstrated real commercial traction. Premature fundraising harms founders, misrepresents the venture, and risks the relationship between TYIF, TCII, and the investor community.</p>
+  </div>
+
+  <div class="next-phase">
+    <p>When ventures are operating independently</p>
+    <a href="phase-4.html">Progress to Scale, Sustainability &amp; Exit →</a>
+  </div>
+</div>
+
+</main>
+
+<script>
+const steps = document.querySelectorAll('.step');
+const links = document.querySelectorAll('.progress-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.progress-link[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.2, rootMargin: '-120px 0px -60% 0px' });
+steps.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

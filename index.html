@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYIF × TCII | From Inspiration to Impact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep: #0b1120;
+  --bg-primary: #0f1729;
+  --bg-card: #141f33;
+  --bg-card-hover: #1a2740;
+  --bg-elevated: #1e2d47;
+  --accent: #d4a044;
+  --accent-light: #e8b960;
+  --accent-glow: rgba(212, 160, 68, 0.12);
+  --text-primary: #e4e0db;
+  --text-secondary: #9ca3af;
+  --text-muted: #64748b;
+  --border: rgba(255,255,255,0.06);
+  --border-accent: rgba(212, 160, 68, 0.25);
+  --green: #4ade80;
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --max-width: 1200px;
+  --section-gap: 140px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* --- NAV --- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+nav.scrolled { background: rgba(11, 17, 32, 0.95); }
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.nav-brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text-primary); }
+.nav-mobile-btn {
+  display: none;
+  background: none; border: none; color: var(--text-primary);
+  font-size: 24px; cursor: pointer;
+}
+
+/* --- HERO --- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(212,160,68,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 32px;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.1;
+  font-weight: 400;
+  max-width: 800px;
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-sub {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 620px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+  opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 720px;
+  width: 100%;
+  opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+}
+.hero-stat {
+  background: var(--bg-card);
+  padding: 28px 20px;
+  text-align: center;
+}
+.hero-stat .num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--text-primary);
+  display: block;
+}
+.hero-stat .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.hero-cta {
+  margin-top: 48px;
+  opacity: 0; animation: fadeUp 0.8s 1s forwards;
+}
+.hero-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 14px 32px;
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+.hero-cta a:hover {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+}
+
+/* --- SECTIONS --- */
+section { padding: 0 40px; }
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--section-gap) 0;
+}
+.section-inner + .section-inner { border-top: 1px solid var(--border); }
+
+.section-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.section-desc {
+  color: var(--text-secondary);
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* --- CHALLENGE --- */
+.challenge-content { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; }
+.challenge-text p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; }
+.challenge-text strong { color: var(--text-primary); font-weight: 600; }
+.challenge-aside {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.challenge-aside blockquote {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--accent-light);
+  margin-bottom: 20px;
+}
+.challenge-aside p { color: var(--text-muted); font-size: 14px; }
+
+/* --- PHASES OVERVIEW --- */
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 60px;
+}
+.phase-card {
+  background: var(--bg-card);
+  padding: 36px 28px;
+  transition: all 0.3s;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.phase-card:hover { background: var(--bg-card-hover); }
+.phase-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 28px; right: 28px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.phase-card:hover::after { transform: scaleX(1); }
+.phase-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--bg-elevated);
+  margin-bottom: 16px;
+  line-height: 1;
+}
+.phase-card:hover .phase-num { color: var(--accent); transition: color 0.3s; }
+.phase-where {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.phase-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.phase-card p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+  flex: 1;
+}
+.phase-link {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- PHASE DETAILS --- */
+.phase-detail {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 60px;
+  padding: var(--section-gap) 0;
+  border-top: 1px solid var(--border);
+}
+.phase-detail:first-of-type { border-top: none; margin-top: 40px; }
+
+.phase-detail-sidebar {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+.phase-detail-num {
+  font-family: var(--font-display);
+  font-size: 72px;
+  color: var(--accent);
+  opacity: 0.3;
+  line-height: 1;
+}
+.phase-detail-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 12px 0 8px;
+}
+.phase-detail-sidebar h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.phase-detail-sidebar .guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  margin-top: 24px;
+  transition: all 0.3s;
+}
+.phase-detail-sidebar .guide-link:hover {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.phase-detail-content p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.phase-detail-content strong { color: var(--text-primary); font-weight: 600; }
+
+.detail-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+}
+.detail-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+.detail-box h4 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+.detail-box ul {
+  list-style: none;
+  padding: 0;
+}
+.detail-box li {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 6px 0;
+  padding-left: 18px;
+  position: relative;
+}
+.detail-box li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 13px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+}
+.detail-box.avoid li::before { background: var(--rose); }
+
+/* --- TCII --- */
+.tcii-intro { margin-bottom: 60px; }
+.tcii-domains {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.tcii-domain {
+  background: var(--bg-card);
+  padding: 32px 24px;
+  transition: background 0.3s;
+}
+.tcii-domain:hover { background: var(--bg-card-hover); }
+.tcii-domain-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--accent);
+  opacity: 0.4;
+  margin-bottom: 16px;
+}
+.tcii-domain h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.tcii-domain p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* --- VALUE FLOW DIAGRAM --- */
+.value-flow-visual {
+  margin: 60px 0 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px;
+  text-align: center;
+}
+.flow-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.flow-node {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 32px;
+  text-align: center;
+  min-width: 160px;
+}
+.flow-node.highlight {
+  border-color: var(--border-accent);
+  background: rgba(212, 160, 68, 0.05);
+}
+.flow-node h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.flow-node p { font-size: 12px; color: var(--text-muted); }
+.flow-arrow {
+  color: var(--accent);
+  font-size: 24px;
+  opacity: 0.5;
+}
+
+.value-channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+.value-channel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: left;
+}
+.value-channel-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+.value-channel-icon.founders { background: rgba(74, 222, 128, 0.1); color: var(--green); }
+.value-channel-icon.protected { background: rgba(96, 165, 250, 0.1); color: var(--blue); }
+.value-channel-icon.flows { background: rgba(212, 160, 68, 0.1); color: var(--accent); }
+.value-channel h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.value-channel p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* --- PRINCIPLES --- */
+.principles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 60px;
+}
+.principle-lead {
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  border-radius: 16px;
+  padding: 48px;
+  margin-bottom: 32px;
+}
+.principle-lead h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+.principle-lead h3 span { color: var(--accent); }
+.principle-lead p { color: var(--text-secondary); font-size: 16px; line-height: 1.8; max-width: 700px; }
+
+.principles-rest {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+/* Two rows: first row 3 items, second row 2 items centered */
+.principle-item {
+  background: var(--bg-card);
+  padding: 36px 28px;
+}
+.principle-item h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.principle-item p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* --- FOOTER --- */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 60px 40px;
+  text-align: center;
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.footer-brand {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.footer-brand span { color: var(--accent); }
+footer p { font-size: 13px; color: var(--text-muted); }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .phases-grid { grid-template-columns: repeat(2, 1fr); }
+  .tcii-domains { grid-template-columns: repeat(3, 1fr); }
+  .phase-detail { grid-template-columns: 1fr; gap: 40px; }
+  .phase-detail-sidebar { position: static; }
+  .challenge-content { grid-template-columns: 1fr; gap: 40px; }
+  .principles-rest { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  :root { --section-gap: 80px; }
+  section { padding: 0 24px; }
+  .nav-inner { padding: 0 24px; }
+  .nav-links { display: none; }
+  .nav-mobile-btn { display: block; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .phases-grid { grid-template-columns: 1fr; }
+  .tcii-domains { grid-template-columns: 1fr; }
+  .detail-columns { grid-template-columns: 1fr; }
+  .value-channels { grid-template-columns: 1fr; }
+  .principles-rest { grid-template-columns: 1fr; }
+  .flow-diagram { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">TYIF <span>×</span> TCII</a>
+    <ul class="nav-links">
+      <li><a href="#challenge">The Challenge</a></li>
+      <li><a href="#phases">The Phases</a></li>
+      <li><a href="#tcii">TCII</a></li>
+      <li><a href="#value">Value &amp; Ownership</a></li>
+      <li><a href="#principles">Principles</a></li>
+    </ul>
+    <button class="nav-mobile-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-tag">The Youth Impact Foundation × The Catalytic Impact Institution</p>
+  <h1>From <em>inspiration</em> to impact.</h1>
+  <p class="hero-sub">A phased innovation-to-venture system that captures and develops youth-led ideas over time — impact-first, ethically structured, and built to last.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num">160K+</span>
+      <span class="label">Young people through TYIF programs each year</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">4</span>
+      <span class="label">Phases from idea to independent venture</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">1M</span>
+      <span class="label">Young people TYIF aims to reach by 2030</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">5</span>
+      <span class="label">TCII support domains for venture formation</span>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#challenge">See how it works →</a>
+  </div>
+</header>
+
+<!-- THE CHALLENGE -->
+<section id="challenge">
+  <div class="section-inner reveal">
+    <p class="section-tag">The Challenge</p>
+    <h2 class="section-title">Most inspiration ends when<br>a program finishes.</h2>
+    <div class="challenge-content">
+      <div class="challenge-text">
+        <p>Each year, over <strong>160,000 young people</strong> move through TYIF's programs, feeling inspired, empowered, and hopeful. Some leave with ideas for changing the world — solving real problems, creating genuine good.</p>
+        <p>But most of that inspiration and potential dissipates the moment a program concludes. Currently, there is no intentional, shared space that supports young people to continue developing ideas once a program ends.</p>
+        <p>This model creates <strong>continuity</strong> — a structured pathway where ideas can be explored, tested, and where appropriate, scaled responsibly. By 2030, TYIF will have reached more than <strong>1,000,000 young people</strong>.</p>
+        <p>The opportunity is not to push youth toward entrepreneurship — it's to intentionally channel the ideas, effort, and leadership that already exist.</p>
+      </div>
+      <div class="challenge-aside">
+        <blockquote>"The gap isn't ambition. It's infrastructure."</blockquote>
+        <p>Young people don't lack ideas — they lack a structured, sustained environment that takes those ideas seriously after the program ends. This model builds that environment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PHASES -->
+<section id="phases">
+  <div class="section-inner reveal">
+    <p class="section-tag">The System</p>
+    <h2 class="section-title">Four phases. One clear pathway.</h2>
+    <p class="section-desc">Each phase has standalone value, explicit exit points, and firm no-go rules. Progression is earned through evidence — not enthusiasm.</p>
+
+    <div class="phases-grid">
+      <a href="phase-1.html" class="phase-card">
+        <span class="phase-num">01</span>
+        <span class="phase-where">Within TYIF · Open to all</span>
+        <h3>Idea &amp; Project Space</h3>
+        <p>Open, inclusive idea capture embedded across programs and alumni networks. No equity, no commercial obligation.</p>
+        <span class="phase-link">Setup Guide →</span>
+      </a>
+      <a href="phase-2.html" class="phase-card">
+        <span class="phase-num">02</span>
+        <span class="phase-where">Within TYIF · Selective</span>
+        <h3>Innovation Lab</h3>
+        <p>Selective, evidence-driven pilots with clear success criteria, defined exit points, and time-bound accountability.</p>
+        <span class="phase-link">Setup Guide →</span>
+      </a>
+      <a href="phase-3.html" class="phase-card">
+        <span class="phase-num">03</span>
+        <span class="phase-where">Outside TYIF via TCII</span>
+        <h3>External Venture Pathway</h3>
+        <p>Independent company formation for a very small number of validated ideas. Entirely outside TYIF, through TCII.</p>
+        <span class="phase-link">Setup Guide →</span>
+      </a>
+      <a href="phase-4.html" class="phase-card">
+        <span class="phase-num">04</span>
+        <span class="phase-where">Fully Independent</span>
+        <h3>Scale, Sustainability &amp; Exit</h3>
+        <p>Ventures operate independently. Value flows back to TYIF through TCII's ethical, transparent mechanisms.</p>
+        <span class="phase-link">Setup Guide →</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Phase Detail Sections -->
+  <div class="section-inner" style="padding-top: 0;">
+
+    <!-- Phase 1 Detail -->
+    <div class="phase-detail reveal">
+      <div class="phase-detail-sidebar">
+        <span class="phase-detail-num">01</span>
+        <p class="phase-detail-tag">Within TYIF · Open to all</p>
+        <h3>TYIF Idea &amp; Project Space</h3>
+        <a href="phase-1.html" class="guide-link">Full Setup Guide →</a>
+      </div>
+      <div class="phase-detail-content">
+        <p>Phase 1 exists entirely within TYIF and serves as the <strong>primary engine for capturing and developing ideas</strong>. Embedded across TYIF brands, existing programs, alumni engagement and facilitator-led activities, it provides a structured mechanism for young people to articulate ideas, collaborate with others, and begin developing initiatives that respond to real needs and lived experience.</p>
+        <p>In this phase, there is <strong>no equity, no funding commitment, no IP transfer, and no commercial obligation</strong>. TYIF's role is to provide structure, feedback, continuity and direction. Every idea is acknowledged, categorised, and responded to.</p>
+        <p>Credibility is critical. Participants must see that ideas are taken seriously, responded to, and acted on where appropriate. Even small visible outcomes — program tweaks, pilot activities, facilitated collaborations — demonstrate that this space is real.</p>
+        <div class="detail-columns">
+          <div class="detail-box">
+            <h4>Ideas that may emerge</h4>
+            <ul>
+              <li>Improvements to existing programs or delivery models</li>
+              <li>New initiatives aligned with TYIF's mission</li>
+              <li>Early-stage concepts that may eventually operate beyond TYIF</li>
+            </ul>
+          </div>
+          <div class="detail-box">
+            <h4>Enablers for success</h4>
+            <ul>
+              <li>Internal organisational structure and commitment</li>
+              <li>Consistent integration into programs and alumni pathways</li>
+              <li>Reliable processes for idea capture, review, and feedback</li>
+            </ul>
+          </div>
+          <div class="detail-box avoid">
+            <h4>Phase 1 must avoid</h4>
+            <ul>
+              <li>Any implication of future commercialisation</li>
+              <li>Any transfer of ownership or IP</li>
+              <li>Any expectation of performance or outcomes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 Detail -->
+    <div class="phase-detail reveal">
+      <div class="phase-detail-sidebar">
+        <span class="phase-detail-num">02</span>
+        <p class="phase-detail-tag">Within TYIF · Selective</p>
+        <h3>TYIF Innovation Lab</h3>
+        <a href="phase-2.html" class="guide-link">Full Setup Guide →</a>
+      </div>
+      <div class="phase-detail-content">
+        <p>Phase 2 is a progression for a small number of ideas that demonstrate the potential for deeper development. This phase <strong>remains entirely within TYIF</strong> and exists to test feasibility, build evidence, and assess real-world value.</p>
+        <p>Projects are piloted over a defined period — typically <strong>8–12 weeks</strong> — with clear success metrics and boundaries. A small, clearly defined review group comprising TYIF leadership and relevant program representatives oversees progression and exit decisions.</p>
+        <p><strong>Stopping a pilot should be framed as a successful learning outcome</strong>, not a failure. This protects resources, maintains focus, and reinforces that evidence drives progression.</p>
+        <div class="detail-columns">
+          <div class="detail-box">
+            <h4>Entry criteria (all required)</h4>
+            <ul>
+              <li>Alignment with TYIF's mission</li>
+              <li>Clarity of the problem being addressed</li>
+              <li>Feasibility within TYIF's operating environment</li>
+              <li>Ethical safety</li>
+            </ul>
+          </div>
+          <div class="detail-box">
+            <h4>Three possible outcomes</h4>
+            <ul>
+              <li>Integration into TYIF programs or operations</li>
+              <li>Documentation and closure with learning retained</li>
+              <li>Eligibility for independent development beyond TYIF</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 Detail -->
+    <div class="phase-detail reveal">
+      <div class="phase-detail-sidebar">
+        <span class="phase-detail-num">03</span>
+        <p class="phase-detail-tag">Outside TYIF via TCII</p>
+        <h3>External Venture Pathway</h3>
+        <a href="phase-3.html" class="guide-link">Full Setup Guide →</a>
+      </div>
+      <div class="phase-detail-content">
+        <p>Phase 3 provides a deliberate, ethical, and operationally sound pathway for a very small number of projects to become independent ventures. <strong>All activity occurs outside The Youth Impact Foundation</strong>, via The Catalytic Impact Institution (TCII).</p>
+        <p>This separation is essential to protect TYIF's charitable status, youth safeguarding obligations, and governance integrity, while enabling legitimate commercial activity in an appropriate vehicle.</p>
+        <p>Participants formally transition from program participants to <strong>founders</strong> — moving from a developmental environment to one of full operational, legal, and financial accountability. This transition is always <strong>optional, deliberate, and opt-in</strong>.</p>
+        <div class="detail-columns">
+          <div class="detail-box">
+            <h4>Entry conditions (all must be met)</h4>
+            <ul>
+              <li>Phase 2 formally completed with documented outcomes</li>
+              <li>Clear case that project cannot continue within TYIF</li>
+              <li>Individuals explicitly opt in as founders</li>
+              <li>All participants are no longer TYIF program participants</li>
+              <li>Informed consent documented; independent legal advice encouraged</li>
+            </ul>
+          </div>
+          <div class="detail-box">
+            <h4>TCII disciplines</h4>
+            <ul>
+              <li>Highly selective — very few projects enter Phase 3</li>
+              <li>Patient — ventures built deliberately, not rushed</li>
+              <li>Quality-focused — no pressure for volume</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4 Detail -->
+    <div class="phase-detail reveal">
+      <div class="phase-detail-sidebar">
+        <span class="phase-detail-num">04</span>
+        <p class="phase-detail-tag">Fully Independent</p>
+        <h3>Scale, Sustainability &amp; Exit</h3>
+        <a href="phase-4.html" class="guide-link">Full Setup Guide →</a>
+      </div>
+      <div class="phase-detail-content">
+        <p>Phase 4 begins once ventures are <strong>fully independent and operating in the market</strong>. Ventures are no longer connected to TYIF's program delivery or participant environment — they operate with full responsibility for their own decisions.</p>
+        <p>Financial value created through successful ventures is designed to flow back to TYIF through pre-agreed, transparent mechanisms. Over time, this creates a <strong>complementary sustainability pathway for TYIF</strong>, enabling reinvestment in programs, innovation, and long-term impact.</p>
+        <p><strong>Failure is an expected and acceptable outcome.</strong> Ventures that close responsibly still generate meaningful value in the form of leadership development, commercial experience, and system-level learning.</p>
+        <div class="detail-columns">
+          <div class="detail-box">
+            <h4>Venture pathways</h4>
+            <ul>
+              <li>Sustainable, profitable operation without external capital</li>
+              <li>Growth through angel or venture capital investment</li>
+              <li>Acquisition by a larger organisation</li>
+              <li>Orderly closure with learning retained</li>
+            </ul>
+          </div>
+          <div class="detail-box">
+            <h4>Value flows back to TYIF via</h4>
+            <ul>
+              <li>Dividends or exit proceeds through TCII equity holdings</li>
+              <li>Grants or program funding from TCII surplus</li>
+              <li>Strategic partnerships or sponsorship arrangements</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TCII -->
+<section id="tcii">
+  <div class="section-inner reveal">
+    <p class="section-tag">The Partner</p>
+    <h2 class="section-title">The Catalytic Impact Institution</h2>
+    <div class="tcii-intro">
+      <p class="section-desc">TCII operates as a venture studio and risk-bearing partner — not an incubator, accelerator, or owner of ideas. It provides structured support across five practical domains, absorbing execution risk so founders can focus on building. TCII operates as an independent entity, entirely separate from TYIF.</p>
+    </div>
+    <div class="tcii-domains">
+      <div class="tcii-domain">
+        <span class="tcii-domain-num">01</span>
+        <h4>Company Formation &amp; Structure</h4>
+        <p>Incorporation, shareholder agreements, founder alignment, board setup, and ongoing governance as the company grows.</p>
+      </div>
+      <div class="tcii-domain">
+        <span class="tcii-domain-num">02</span>
+        <h4>Equity &amp; Value Design</h4>
+        <p>Fair, minority, non-controlling equity. Founder-majority ownership as default. Alternative structures where appropriate.</p>
+      </div>
+      <div class="tcii-domain">
+        <span class="tcii-domain-num">03</span>
+        <h4>Business Model &amp; Market Readiness</h4>
+        <p>Customer and pricing validation, unit economics testing, go-to-market planning, and early traction milestones.</p>
+      </div>
+      <div class="tcii-domain">
+        <span class="tcii-domain-num">04</span>
+        <h4>Operational &amp; Legal Readiness</h4>
+        <p>Risk management, compliance, intellectual property strategy, financial controls, and reporting discipline.</p>
+      </div>
+      <div class="tcii-domain">
+        <span class="tcii-domain-num">05</span>
+        <h4>Capital Readiness</h4>
+        <p>Determining whether external capital is needed at all. Preparing for investors only when the model is validated. Avoiding premature fundraising.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE & OWNERSHIP -->
+<section id="value">
+  <div class="section-inner reveal">
+    <p class="section-tag">Ownership &amp; Value</p>
+    <h2 class="section-title">Designed to be ethical,<br>transparent, and fair.</h2>
+
+    <div class="value-flow-visual">
+      <div class="flow-diagram">
+        <div class="flow-node">
+          <h4>Youth-led Ideas</h4>
+          <p>TYIF Programs</p>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">
+          <h4>Phase 1 &amp; 2</h4>
+          <p>Within TYIF</p>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node highlight">
+          <h4>TCII</h4>
+          <p>Venture Studio</p>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node">
+          <h4>Independent Ventures</h4>
+          <p>Phase 3 &amp; 4</p>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node highlight">
+          <h4>Value Returns</h4>
+          <p>Back to TYIF</p>
+        </div>
+      </div>
+      <p style="color: var(--text-muted); font-size: 13px;">Financial value from successful ventures flows back through TCII — creating a self-reinforcing cycle of investment and impact.</p>
+    </div>
+
+    <div class="value-channels">
+      <div class="value-channel">
+        <div class="value-channel-icon founders">⬡</div>
+        <h4>Founders keep control</h4>
+        <p>TCII holds a minority, non-controlling equity stake. Founders retain majority ownership and decision-making authority. Young people are never required to give up ownership simply for participation.</p>
+      </div>
+      <div class="value-channel">
+        <div class="value-channel-icon protected">◇</div>
+        <h4>TYIF stays protected</h4>
+        <p>TYIF bears no operational, financial, or legal risk related to external ventures. TCII absorbs all commercial risk during venture formation. Venture outcomes never compromise TYIF's programs or charitable obligations.</p>
+      </div>
+      <div class="value-channel">
+        <div class="value-channel-icon flows">↻</div>
+        <h4>Value flows back</h4>
+        <p>Financial value from successful ventures flows back to TYIF through TCII — via dividends, exit proceeds, grants, or strategic partnerships. This creates long-term sustainability, reducing reliance on grants alone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN PRINCIPLES -->
+<section id="principles">
+  <div class="section-inner reveal">
+    <p class="section-tag">Design Principles</p>
+    <h2 class="section-title">What makes this model work.</h2>
+
+    <div class="principles-grid">
+      <div class="principle-lead">
+        <h3><span>Impact first,</span> always.</h3>
+        <p>TYIF remains focused on people, impact, and program delivery at every stage. Commercial activity enters only through a separately structured vehicle, well after charitable obligations have been honoured. This is the foundational principle — everything else serves it.</p>
+      </div>
+      <div class="principles-rest">
+        <div class="principle-item">
+          <h4>Evidence drives progression</h4>
+          <p>Advancement through phases is earned, not assumed. Clear criteria, time-bound pilots, and explicit exit decisions ensure progression is driven by real-world evidence rather than enthusiasm or informal influence.</p>
+        </div>
+        <div class="principle-item">
+          <h4>Deliberate separation</h4>
+          <p>The boundary between TYIF and commercial activity is clear and firm. Capital and commercial investment enter only after independent company formation, ensuring TYIF's charitable integrity is never compromised.</p>
+        </div>
+        <div class="principle-item">
+          <h4>Stopping is success</h4>
+          <p>Most ideas will — and should — remain in Phase 1 or 2. Closing a pilot responsibly is a valid, successful outcome that generates learning and leadership development for the broader ecosystem.</p>
+        </div>
+        <div class="principle-item">
+          <h4>Opt-in at every stage</h4>
+          <p>Progression is always deliberate and participant-driven. Individuals explicitly choose to become founders. There is no pressure, assumption, or expectation of commercial outcomes from participation.</p>
+        </div>
+        <div class="principle-item">
+          <h4>Long-term sustainability</h4>
+          <p>As ventures succeed, value returns to TYIF through ethical, transparent mechanisms. This creates a self-reinforcing cycle — youth-led ideas strengthening the organisation that made them possible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="footer-brand">TYIF <span>×</span> TCII</p>
+    <p>Innovation to Venture System</p>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

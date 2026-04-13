@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2: Innovation Lab — Setup Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-deep: #0b1120; --bg-primary: #0f1729; --bg-card: #141f33;
+  --bg-card-hover: #1a2740; --bg-elevated: #1e2d47;
+  --accent: #d4a044; --accent-light: #e8b960; --accent-glow: rgba(212,160,68,0.12);
+  --text-primary: #e4e0db; --text-secondary: #9ca3af; --text-muted: #64748b;
+  --border: rgba(255,255,255,0.06); --border-accent: rgba(212,160,68,0.25);
+  --green: #4ade80; --blue: #60a5fa; --amber: #fbbf24; --rose: #fb7185;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --max-width: 960px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg-deep); color: var(--text-primary); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,17,32,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { font-weight: 700; font-size: 14px; letter-spacing: 0.05em; color: var(--text-primary); text-decoration: none; }
+.nav-brand span { color: var(--accent); }
+.nav-phases { display: flex; gap: 4px; list-style: none; }
+.nav-phases a { display: flex; align-items: center; gap: 6px; color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 6px; transition: all 0.2s; }
+.nav-phases a:hover { color: var(--text-secondary); background: rgba(255,255,255,0.04); }
+.nav-phases a.active { color: var(--accent); background: var(--accent-glow); }
+.nav-back { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+.nav-back:hover { color: var(--text-primary); }
+
+.phase-hero { padding: 140px 40px 80px; max-width: var(--max-width); margin: 0 auto; }
+.phase-hero-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.phase-hero h1 { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,3.5rem); line-height: 1.1; margin-bottom: 20px; }
+.phase-hero h1 em { font-style: italic; color: var(--accent); }
+.phase-hero-desc { font-size: 18px; color: var(--text-secondary); max-width: 640px; line-height: 1.8; margin-bottom: 48px; }
+.phase-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.phase-stat { background: var(--bg-card); padding: 24px 20px; text-align: center; }
+.phase-stat .num { font-family: var(--font-display); font-size: 28px; display: block; }
+.phase-stat .label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.progress-nav { position: sticky; top: 64px; z-index: 90; background: rgba(11,17,32,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 0 40px; }
+.progress-inner { max-width: var(--max-width); margin: 0 auto; display: flex; gap: 0; overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none; }
+.progress-inner::-webkit-scrollbar { display: none; }
+.progress-link { display: flex; align-items: center; gap: 8px; padding: 16px 16px; font-size: 12px; font-weight: 600; color: var(--text-muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; letter-spacing: 0.02em; }
+.progress-link:hover { color: var(--text-secondary); }
+.progress-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+.progress-num { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: var(--bg-elevated); color: var(--text-muted); }
+.progress-link.active .progress-num { background: var(--accent); color: var(--bg-deep); }
+
+.content { max-width: var(--max-width); margin: 0 auto; padding: 0 40px 120px; }
+.step { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.step:last-child { border-bottom: none; }
+.step-num { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.step-category { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.step h2 { font-family: var(--font-display); font-size: 28px; line-height: 1.2; margin-bottom: 16px; }
+.step > p, .step-body > p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; max-width: 700px; }
+.step strong { color: var(--text-primary); font-weight: 600; }
+
+.substeps { margin-top: 32px; }
+.substep { display: grid; grid-template-columns: 48px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--border); }
+.substep-marker { width: 36px; height: 36px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--accent); }
+.substep h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.substep p { color: var(--text-secondary); font-size: 15px; line-height: 1.75; }
+
+.action-items { margin-top: 32px; }
+.action-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 12px; }
+.action-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.action-item p { color: var(--text-secondary); font-size: 14px; line-height: 1.75; }
+
+.callout { background: var(--bg-card); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 28px 32px; margin: 32px 0; }
+.callout.warning { border-left-color: var(--rose); }
+.callout.insight { border-left-color: var(--green); }
+.callout.killer { border-left-color: var(--amber); background: rgba(251,191,36,0.04); border: 1px solid rgba(251,191,36,0.15); border-left: 3px solid var(--amber); }
+.callout-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; color: var(--accent); }
+.callout.warning .callout-tag { color: var(--rose); }
+.callout.insight .callout-tag { color: var(--green); }
+.callout.killer .callout-tag { color: var(--amber); }
+.callout p { color: var(--text-secondary); font-size: 15px; line-height: 1.75; }
+.callout strong { color: var(--text-primary); }
+
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 32px 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.data-table th { background: var(--bg-card); padding: 14px 20px; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+.data-table td { padding: 14px 20px; font-size: 14px; color: var(--text-secondary); border-bottom: 1px solid var(--border); }
+.data-table tr:last-child td { border-bottom: none; }
+
+/* PILOT TIMELINE */
+.pilot-timeline { margin: 40px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border); border-radius: 16px; overflow: hidden; }
+.pilot-phase { background: var(--bg-card); padding: 28px 24px; }
+.pilot-phase-weeks { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.pilot-phase-name { font-family: var(--font-display); font-size: 20px; color: var(--accent); margin-bottom: 12px; }
+.pilot-phase ul { list-style: none; }
+.pilot-phase li { font-size: 13px; color: var(--text-secondary); padding: 4px 0; padding-left: 16px; position: relative; line-height: 1.5; }
+.pilot-phase li::before { content: ''; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); }
+
+/* EXIT OUTCOMES */
+.exit-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0; }
+.exit-outcome { border-radius: 12px; padding: 28px; border: 1px solid var(--border); }
+.exit-outcome.integrate { background: rgba(74,222,128,0.04); border-color: rgba(74,222,128,0.15); }
+.exit-outcome.close { background: rgba(251,191,36,0.04); border-color: rgba(251,191,36,0.15); }
+.exit-outcome.advance { background: rgba(96,165,250,0.04); border-color: rgba(96,165,250,0.15); }
+.exit-outcome-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+.exit-outcome.integrate .exit-outcome-tag { color: var(--green); }
+.exit-outcome.close .exit-outcome-tag { color: var(--amber); }
+.exit-outcome.advance .exit-outcome-tag { color: var(--blue); }
+.exit-outcome h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.exit-outcome p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 32px 0; }
+.metric { background: var(--bg-card); padding: 24px; }
+.metric .num { font-family: var(--font-display); font-size: 28px; color: var(--accent); display: block; margin-bottom: 6px; }
+.metric .label { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+.next-phase { margin-top: 80px; padding: 48px; text-align: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; }
+.next-phase p { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+.next-phase a { font-family: var(--font-display); font-size: 24px; color: var(--accent); text-decoration: none; }
+.next-phase a:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .phase-hero, .content { padding-left: 24px; padding-right: 24px; }
+  .nav-inner { padding: 0 24px; }
+  .nav-phases { display: none; }
+  .phase-stats { grid-template-columns: repeat(2,1fr); }
+  .pilot-timeline { grid-template-columns: 1fr; }
+  .exit-outcomes { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .substep { grid-template-columns: 1fr; }
+  .progress-nav { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back">← Overview</a>
+    <ul class="nav-phases">
+      <li><a href="phase-1.html">Phase 1</a></li>
+      <li><a href="phase-2.html" class="active">Phase 2</a></li>
+      <li><a href="phase-3.html">Phase 3</a></li>
+      <li><a href="phase-4.html">Phase 4</a></li>
+    </ul>
+    <a href="index.html" class="nav-brand">TYIF <span>×</span> TCII</a>
+  </div>
+</nav>
+
+<header class="phase-hero">
+  <p class="phase-hero-tag">Phase 02 — Setup Guide</p>
+  <h1>TYIF <em>Innovation Lab</em></h1>
+  <p class="phase-hero-desc">A selective, evidence-driven environment where a small number of Phase 1 ideas are rigorously tested. Time-bound pilots, clear governance, and explicit exit decisions — within TYIF.</p>
+  <div class="phase-stats">
+    <div class="phase-stat"><span class="num">8–12 wks</span><span class="label">Pilot duration per project</span></div>
+    <div class="phase-stat"><span class="num">Selective</span><span class="label">Entry based on clear criteria</span></div>
+    <div class="phase-stat"><span class="num">3 outcomes</span><span class="label">Integrate, close, or advance</span></div>
+    <div class="phase-stat"><span class="num">Still TYIF</span><span class="label">No equity, no IP transfer</span></div>
+  </div>
+</header>
+
+<div class="progress-nav">
+  <div class="progress-inner">
+    <a href="#step-1" class="progress-link active"><span class="progress-num">1</span> Governance</a>
+    <a href="#step-2" class="progress-link"><span class="progress-num">2</span> Entry Criteria</a>
+    <a href="#step-3" class="progress-link"><span class="progress-num">3</span> Lab Environment</a>
+    <a href="#step-4" class="progress-link"><span class="progress-num">4</span> Pilot Framework</a>
+    <a href="#step-5" class="progress-link"><span class="progress-num">5</span> Success Metrics</a>
+    <a href="#step-6" class="progress-link"><span class="progress-num">6</span> Exit Decisions</a>
+    <a href="#step-7" class="progress-link"><span class="progress-num">7</span> Knowledge</a>
+    <a href="#step-8" class="progress-link"><span class="progress-num">8</span> Phase 3 Trigger</a>
+  </div>
+</div>
+
+<main class="content">
+
+<!-- STEP 1: GOVERNANCE -->
+<div class="step" id="step-1">
+  <p class="step-num">Step 1</p>
+  <p class="step-category">Governance</p>
+  <h2>Establish the Governance Structure</h2>
+  <p>The Innovation Lab requires a <strong>small, clearly defined review group</strong> with real authority. Without clear governance, the lab becomes a holding space for unfinished ideas. Governance must be established before any projects enter.</p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Form the Innovation Lab Review Group</h3><p>3–5 members: TYIF CEO or delegate (Chair), a program lead, an operations/finance representative, and optionally one external advisor. Keep it small — large committees dilute decision-making. <strong>TCII may observe but does not vote</strong> at this stage.</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Define the Review Group's authority</h3><p>The group can: approve or reject Phase 2 entry, set pilot parameters (scope, timeline, resources), make end-of-pilot decisions, and allocate Phase 2 budget. Document this formally — authority without written definition gets challenged.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Set a regular cadence</h3><p>Monthly meetings, or whenever a pilot reaches a decision point. Standard agenda: active pilot updates, end-of-phase decisions pending, new Phase 1 candidates to assess. Keep meetings to 60–90 minutes maximum.</p></div></div>
+    <div class="substep"><div class="substep-marker">D</div><div><h3>Appoint an Innovation Lab Coordinator</h3><p>A named staff member (separate from the Review Group) coordinates day-to-day operations: project scheduling, participant communication, documentation, and meeting prep. The Review Group makes decisions; the Coordinator keeps everything moving.</p></div></div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Role</th><th>Responsibility</th><th>Meetings</th></tr></thead>
+    <tbody>
+      <tr><td>Review Group Chair (CEO)</td><td>Final decision authority, escalation, credibility</td><td>Monthly + decision points</td></tr>
+      <tr><td>Review Group Members (×2–4)</td><td>Assessment, mission alignment, risk review</td><td>Monthly + decision points</td></tr>
+      <tr><td>Lab Coordinator</td><td>Day-to-day ops, documentation, comms</td><td>Ongoing</td></tr>
+      <tr><td>Project Team Lead (participant)</td><td>Accountable for pilot delivery and reporting</td><td>Fortnightly check-in</td></tr>
+      <tr><td>TCII Observer (optional)</td><td>Advisory input on commercialisation questions only</td><td>End-of-phase reviews</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- STEP 2: ENTRY CRITERIA -->
+<div class="step" id="step-2">
+  <p class="step-num">Step 2</p>
+  <p class="step-category">Selection</p>
+  <h2>Design Entry Criteria &amp; Assessment</h2>
+  <p>Entry into Phase 2 is earned — not given. Clear, written criteria make selection fair, defensible, and trustworthy. <strong>The assessment should take minutes to apply and hours to dispute — not the reverse.</strong></p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Define four core entry criteria (all must be met)</h3><p><strong>1. Mission alignment</strong> — Does the idea serve TYIF's purpose? <strong>2. Problem clarity</strong> — Can the team articulate the specific problem, who experiences it, and why existing solutions are insufficient? <strong>3. Feasibility</strong> — Can this be tested within TYIF's environment and available resources? <strong>4. Ethical safety</strong> — Any concerns about safeguarding, legal compliance, or reputational risk?</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Build a simple scoring template</h3><p>A one-page form for Review Group members. For each criterion: a 1–3 rating and a short written rationale. This forces reviewers to articulate their reasoning. Aggregate scores should inform, not replace, genuine conversation.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Design the Phase 1 → Phase 2 nomination pathway</h3><p>Ideas can be nominated by: the Phase 1 Program Lead, a facilitator who worked with the team, or the participant team themselves. All nominations go through the same assessment. No informal fast-tracking — even strong ideas go through the gate.</p></div></div>
+    <div class="substep"><div class="substep-marker">D</div><div><h3>Create a brief candidate interview</h3><p>A 30–45 minute conversation with the project team — not a high-pressure pitch, but a genuine assessment of the team's understanding, commitment, and comfort with accountability. If the team cannot articulate what they are testing, they are not ready.</p></div></div>
+  </div>
+
+  <div class="callout warning">
+    <p class="callout-tag">Selection Risk</p>
+    <p>The biggest failure mode is selecting too many projects at once. Start with <strong>1–2 pilots maximum</strong> in the first cohort. Quality, focus, and visible outcomes matter far more than volume. An overfull lab with underdeveloped projects damages credibility.</p>
+  </div>
+</div>
+
+<!-- STEP 3: LAB ENVIRONMENT -->
+<div class="step" id="step-3">
+  <p class="step-num">Step 3</p>
+  <p class="step-category">Environment</p>
+  <h2>Build the Lab Environment</h2>
+  <p>The Innovation Lab doesn't need a physical space — it needs a <strong>structured operating environment</strong>: tools, rituals, templates, and norms that make pilot work feel real, distinct, and accountable.</p>
+
+  <div class="action-items">
+    <div class="action-item"><h3>Set up a shared project workspace</h3><p>Each project gets a dedicated shared folder: project brief, pilot plan, meeting notes, evidence log, and weekly update log. The Coordinator has view access to all workspaces at all times.</p></div>
+    <div class="action-item"><h3>Establish a fortnightly check-in rhythm</h3><p>Each team has a 30-minute check-in with the Coordinator. Agenda: what did you do, what did you learn, what's next, any blockers? Red flags (inactivity, scope creep, team conflict) surface here first.</p></div>
+    <div class="action-item"><h3>Create a Pilot Brief template</h3><p>Every project completes: problem statement, proposed solution, what will be tested, how success will be measured, timeline, resources needed, and defined exit decision date. One page maximum. This is the project's contract with the Review Group.</p></div>
+    <div class="action-item"><h3>Define available resources per project</h3><p>Be explicit: what TYIF can provide (staff time, access to programs, meeting space, small budget) and what it cannot (equity, IP ownership, guarantee of outcomes). Projects must work within defined constraints.</p></div>
+    <div class="action-item"><h3>Build a mentorship connection</h3><p>Each team gets access to one relevant advisor (internal staff or vetted external) who can provide domain expertise. This is not coaching — it is a specific knowledge resource.</p></div>
+    <div class="action-item"><h3>Establish a "lab norm" document</h3><p>A short written agreement all participants sign: what the lab is, how decisions are made, how learning is shared, confidentiality expectations, and what happens when a pilot closes.</p></div>
+  </div>
+</div>
+
+<!-- STEP 4: PILOT FRAMEWORK -->
+<div class="step" id="step-4">
+  <p class="step-num">Step 4</p>
+  <p class="step-category">Delivery</p>
+  <h2>Run the 8–12 Week Pilot</h2>
+  <p>Every project follows the same structured pilot arc. The timeline is intentionally short — <strong>long enough to generate real evidence, short enough to maintain discipline</strong>.</p>
+
+  <div class="pilot-timeline">
+    <div class="pilot-phase">
+      <p class="pilot-phase-weeks">Weeks 1–2</p>
+      <p class="pilot-phase-name">Define &amp; Align</p>
+      <ul>
+        <li>Finalise and sign the Pilot Brief</li>
+        <li>Agree success metrics with Review Group</li>
+        <li>Set the explicit exit date</li>
+        <li>Identify resources and advisors</li>
+      </ul>
+    </div>
+    <div class="pilot-phase">
+      <p class="pilot-phase-weeks">Weeks 3–6</p>
+      <p class="pilot-phase-name">Build &amp; Test</p>
+      <ul>
+        <li>Execute the defined test</li>
+        <li>Document evidence as you go</li>
+        <li>Fortnightly check-ins and updates</li>
+        <li>Mid-point Review Group touchpoint</li>
+      </ul>
+    </div>
+    <div class="pilot-phase">
+      <p class="pilot-phase-weeks">Weeks 7–10</p>
+      <p class="pilot-phase-name">Gather &amp; Synthesise</p>
+      <ul>
+        <li>Complete the primary test phase</li>
+        <li>Gather data against success metrics</li>
+        <li>Structured reflection sessions</li>
+        <li>Prepare end-of-pilot Evidence Report</li>
+      </ul>
+    </div>
+    <div class="pilot-phase">
+      <p class="pilot-phase-weeks">Weeks 11–12</p>
+      <p class="pilot-phase-name">Review &amp; Decide</p>
+      <ul>
+        <li>Present Evidence Report</li>
+        <li>Review Group makes exit decision</li>
+        <li>Communicate decision to the team</li>
+        <li>File all learning into knowledge base</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p class="callout-tag">Key Discipline</p>
+    <p>The exit date is fixed. It does not move because a project is "nearly there" or because a team is enthusiastic. If a project is not ready to produce evidence within 12 weeks, the correct decision is to close it, document what was learned, and allow a fresh entry if the team returns with a better-defined question.</p>
+  </div>
+</div>
+
+<!-- STEP 5: SUCCESS METRICS -->
+<div class="step" id="step-5">
+  <p class="step-num">Step 5</p>
+  <p class="step-category">Evidence</p>
+  <h2>Design Success Metrics for Each Pilot</h2>
+  <p>Metrics must be defined at the start — not assessed at the end. Projects that define their own success criteria after seeing results are constructing justifications, not generating evidence.</p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Have each project propose their own metrics first</h3><p>Before the Review Group sets metrics, the team proposes what success looks like. Vague proposals ("we want to see if people like it") signal the team needs more Phase 1 time.</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Require two types: impact and feasibility</h3><p><strong>Impact metrics:</strong> evidence the solution addresses the problem (participant feedback, behaviour change, engagement data). <strong>Feasibility metrics:</strong> evidence it can actually work (delivery cost, staff time required, scalability indicators).</p></div></div>
+  </div>
+
+  <div class="callout killer">
+    <p class="callout-tag">The Killer Question</p>
+    <p>Each project should identify the <strong>single question that, if answered negatively, should cause the pilot to stop</strong>. This is the most important metric. If the answer to the killer question is "no", it does not matter how encouraging the other data looks. This forces intellectual honesty and prevents good pilots from becoming zombie projects sustained by enthusiasm alone.</p>
+  </div>
+</div>
+
+<!-- STEP 6: EXIT DECISIONS -->
+<div class="step" id="step-6">
+  <p class="step-num">Step 6</p>
+  <p class="step-category">Decision</p>
+  <h2>Run a Clean Exit Decision Process</h2>
+  <p>The end-of-pilot decision is the most important moment in Phase 2. It must be made clearly, promptly, and based on evidence — not on enthusiasm, relationship, or sunk cost.</p>
+
+  <div class="exit-outcomes">
+    <div class="exit-outcome integrate">
+      <p class="exit-outcome-tag">Outcome 1</p>
+      <h3>Integrate into TYIF</h3>
+      <p>The pilot demonstrated clear value that fits within TYIF's existing programs. The Review Group approves integration, assigns ownership to a program team, and removes the project from the lab.</p>
+    </div>
+    <div class="exit-outcome close">
+      <p class="exit-outcome-tag">Outcome 2</p>
+      <h3>Close with learning retained</h3>
+      <p>The pilot did not demonstrate sufficient feasibility or impact. The project closes. The Evidence Report is filed. The team receives a genuine, respectful debrief. All learning is retained.</p>
+    </div>
+    <div class="exit-outcome advance">
+      <p class="exit-outcome-tag">Outcome 3</p>
+      <h3>Eligible for Phase 3</h3>
+      <p>Clear evidence of real-world value that cannot continue within TYIF. The Review Group formally nominates it for TCII assessment. This is rare — reserved for the very few with independent commercial potential.</p>
+    </div>
+  </div>
+
+  <p>Every exit decision must be documented in writing and communicated to the project team with a clear rationale. No ambiguous "we'll revisit this" — each pilot gets a clear, written outcome.</p>
+
+  <div class="callout warning">
+    <p class="callout-tag">Governance Risk</p>
+    <p>The most common failure is allowing projects to remain in Phase 2 indefinitely — becoming <strong>"zombie pilots"</strong> that consume attention without producing decisions. If a project has not met its exit date criteria, close it. The team can re-enter if they develop a more focused question.</p>
+  </div>
+
+  <p style="margin-top: 24px;">Expected outcome distribution: approximately <strong>~50% integrate</strong> into TYIF programs, <strong>~30% close</strong> with learning retained, and <strong>&lt;20% advance</strong> to Phase 3 consideration. All three outcomes are valid successes.</p>
+</div>
+
+<!-- STEP 7: KNOWLEDGE -->
+<div class="step" id="step-7">
+  <p class="step-num">Step 7</p>
+  <p class="step-category">Knowledge</p>
+  <h2>Retain and Use What You Learn</h2>
+  <p>The Innovation Lab generates significant organisational intelligence about youth needs, program gaps, and what works. This learning has value regardless of whether any project becomes a venture.</p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Require an Evidence Report from every pilot</h3><p>2–4 pages covering: the question tested, how it was tested, what the evidence showed, what the team learned, and what they would do differently. Filed into a shared TYIF knowledge library regardless of outcome.</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Run a half-yearly "Labs Learning" debrief</h3><p>Every 6 months, the Review Group holds a 90-minute retrospective on all completed pilots. What patterns emerged? What gaps did pilots expose? What types of ideas are consistently strong or weak? This feeds into TYIF's program development.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Share anonymised learnings with staff</h3><p>Closed pilots should not disappear silently. Share brief summaries (with participant consent) with TYIF's facilitator community. This demonstrates the system takes ideas seriously even when they don't progress — which strengthens Phase 1 participation.</p></div></div>
+  </div>
+</div>
+
+<!-- STEP 8: PHASE 3 TRIGGER -->
+<div class="step" id="step-8">
+  <p class="step-num">Step 8</p>
+  <p class="step-category">Advancement</p>
+  <h2>Trigger the Phase 3 Pathway Correctly</h2>
+  <p>The transition to Phase 3 is the rarest outcome of the Innovation Lab. It must be treated as an exceptional event — not a default aspiration.</p>
+
+  <div class="substeps">
+    <div class="substep"><div class="substep-marker">A</div><div><h3>Confirm all Phase 2 conditions are formally met</h3><p>The Review Group formally confirms in writing: Phase 2 is complete, there is documented evidence the project cannot continue within TYIF, and all participants are willing and appropriate to transition to independent founders.</p></div></div>
+    <div class="substep"><div class="substep-marker">B</div><div><h3>Initiate a formal TCII referral</h3><p>The Review Group refers the project to TCII with the Evidence Report and Pilot Brief. TCII then runs its own independent assessment — TYIF's recommendation is not a guarantee of Phase 3 entry.</p></div></div>
+    <div class="substep"><div class="substep-marker">C</div><div><h3>Ensure participants receive independent guidance</h3><p>Before any Phase 3 transition, TYIF must encourage all participants to seek independent legal advice on what it means to become a founder, take equity, and separate from the charity. TYIF should facilitate access without pressure.</p></div></div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric"><span class="num">1–2</span><span class="label">Maximum active pilots at any one time (initial cohort)</span></div>
+    <div class="metric"><span class="num">100%</span><span class="label">Pilots receive a formal written exit decision within 2 weeks</span></div>
+    <div class="metric"><span class="num">&lt;20%</span><span class="label">Proportion of projects expected to advance to Phase 3</span></div>
+  </div>
+
+  <div class="next-phase">
+    <p>For the rare project ready to become a venture</p>
+    <a href="phase-3.html">Progress to the TCII Venture Pathway →</a>
+  </div>
+</div>
+
+</main>
+
+<script>
+const steps = document.querySelectorAll('.step');
+const links = document.querySelectorAll('.progress-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`.progress-link[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.2, rootMargin: '-120px 0px -60% 0px' });
+steps.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
